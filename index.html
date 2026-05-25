@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riverbank Running Club</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Riverbank Running Club</h1>
+        <p class="tagline">Run together. Train safely. Stay consistent</p>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="tips.html">Runner tips</a>
+        </nav>
+    </header>
+    <main>
+        <article>
+            <h2>Join the waitlist</h2>
+            <p>Our evening group runs meet every Tuesday and Thursday near the
+            river trail at 6:30 PM. After heavy rain damaged last season's
+            paper signup sheet, the club moved registrations online.</p>
+            <p>Safety rule: runners should stay with the group after sunset and
+            wear reflective clothing during low-light conditions.</p>
+            <form method="post" action="/waitlist">
+                <label for="email">Email address</label>
+                <input type="text" id="email" name="email" placeholder="you@example.com"><br><br>
+                <label for="fullname">Full name</label>
+                <input type="text" id="fullname" name="fullname" placeholder="Enter your full name"><br>
+                <button type="submit">Join waitlist</button>
+            </form>
+        </article>
+    </main>
+    <footer>
+        <p>&copy; 2026 Riverbank Running Club</p>
+    </footer>
+</body>
+</html>

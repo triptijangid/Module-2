@@ -1,0 +1,50 @@
+/* style.css — fill in each rule block */
+
+body {
+  /* your declarations here */
+  background-color: #f0f0f0;
+  font-family: Arial, sans-serif;
+}
+
+.page-title {
+  /* your declarations here */
+  color: #333333;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+#product-grid {
+  /* your declarations here */
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.product-card {
+  /* your declarations here */
+  background-color: white;
+  border: 2px solid #cccccc;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 8px;
+}
+
+.product-name {
+  /* your declarations here */
+  font-size: 16px;
+  color: #111111;
+}
+
+.product-price {
+  /* your declarations here */
+  font-size: 14px;
+  color: #e63946;
+}
+
+#featured-card {
+  /* your declarations here */
+  border-color: #3a86ff;
+  background-color: #e8f0fe;
+  position: relative;
+  top: -5px;
+}
