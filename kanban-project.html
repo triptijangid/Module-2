@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task Widget</title>
+  <style>
+    /* universal reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    #toggle-btn {
+      padding: 10px 16px; cursor: pointer; margin-bottom: 10px;
+    }
+
+    #task-name {
+      width: 100px; padding: 8px; margin-bottom: 12px;
+    }
+
+    /* panel hidden by default */
+    #task-panel { display: none; /* ... */ border: 1px solid #ccc; padding: 15px; margin-bottom: 20px;}
+
+    /* active priority style */
+    .active { background-color: /* ... */#d6eaff; border: /* ... */2px solid #0077cc; }
+
+    /* priority option base style */
+    .priority-high, .priority-medium, .priority-low { /* ... */ display: inline-block; padding: 8px 12px; cursor: pointer; border: 2px solid transparent; }
+  </style>
+</head>
+<body>
+
+  <button id="toggle-btn">New Task</button>
+
+  <div id="task-panel">
+    <input type="text" id="task-name" placeholder="Task name...">
+    <div class="priority-high active">High</div>
+    <div class="priority-medium">Medium</div>
+    <div class="priority-low">Low</div>
+  </div>
+
+  <div id="results-area"></div>
+
+  <script>
+    const toggleBtn  = document.querySelector('#toggle-btn');
+    const taskPanel  = document.querySelector('#task-panel');
+    const resultsArea = document.querySelector('#results-area');
+    
+    let isPanelVisible = false;
+
+    // Toggle panel visibility
+    toggleBtn.addEventListener('click', function() {
+      isPanelVisible = !isPanelVisible;
+      if (isPanelVisible === true) {
+        taskPanel.style.display = 'block';
+      } else {
+        taskPanel.style.display = 'none';
+      }
+    });
+
+    // Active class switching — fill in for all three options
+    document.querySelector('.priority-high, .priority-medium, .priority-low').forEach(function (priority) {
+    priority.addEventListener('click', function() {
+      // remove active from current, add to this
+      const currentActive = document.querySelector('.active');
+
+      if (currentActive != null) {
+        currentActive.classList.remove('active');
+      }
+
+      this.classList.add('active');
+    })});
+
+    // Shift key to create task card
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Shift' && isPanelVisible === true) {
+        // get task name and active priority
+        // document.createElement('div') → set text → append to resultsArea
+        const taskName = document.querySelector('#task-name').value;
+
+        const activePriority = document.querySelector('.active').textContent;
+        const card = document.createElement('div');
+        card.textContent = 'Task: ' + taskName + ' | Priority: ' + activePriority;
+        resultsArea.appendChild(card);
+      }
+    });
+  </script>
+</body>
+</html>
